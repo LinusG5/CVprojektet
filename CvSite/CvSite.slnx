@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CvSite.Data/CvSite.Data.csproj" />
+  <Project Path="CvSite.Web/CvSite.Web.csproj" />
+</Solution>
