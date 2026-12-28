@@ -1,4 +1,4 @@
-﻿namespace CvSite.Web.Models
+﻿namespace CvSite.Data.Models
 {
     public class Competence
     {

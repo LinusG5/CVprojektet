@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace CvSite.Web.Models
+namespace CvSite.Data.Models
 {
     public class User : IdentityUser
     {
