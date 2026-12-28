@@ -7,8 +7,8 @@ namespace CvSite.Data.Models
         public string FirstName { get; set; } = "";
         public string LastName { get; set; } = "";
         public string? Address { get; set; }
-        public bool isPrivate { get; set; }
-        public bool isActive { get; set; } = true;
+        public bool IsPrivate { get; set; }
+        public bool IsActive { get; set; } = true;
         public string? ProfileImagePath { get; set; }
         public int ProfileViews { get; set; }
 
