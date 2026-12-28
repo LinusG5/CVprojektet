@@ -1,4 +1,4 @@
-namespace CvSite.Data.Models
+namespace CvSite.Web.Models
 {
     public class ErrorViewModel
     {
