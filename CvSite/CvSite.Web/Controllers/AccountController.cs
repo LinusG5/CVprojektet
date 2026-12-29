@@ -1,4 +1,6 @@
 ﻿using CvSite.Data.Models;
+using CvSite.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -18,5 +20,6 @@ namespace CvSite.Web.Controllers
             _signInManager = signInManager;
             _logger = logger;
         }
+
     }
 }
