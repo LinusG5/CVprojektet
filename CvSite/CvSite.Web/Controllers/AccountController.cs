@@ -3,7 +3,6 @@ using CvSite.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace CvSite.Web.Controllers
 {
@@ -21,5 +20,47 @@ namespace CvSite.Web.Controllers
             _logger = logger;
         }
 
+        [HttpGet]
+        [AllowAnonymous]
+
+        public IActionResult Register ()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var user = new User
+            {
+                FirstName = model.FirstName.Trim(),
+                LastName = model.LastName.Trim(),
+                Email = model.Email.Trim(),
+                UserName = model.Email.Trim(),
+                IsActive = true
+            };
+            var result = await _userManager.CreateAsync(user, model.Password);
+            if(result.Succeeded)
+            {
+                await _signInManager.SignInAsync(user, isPersistent: false);
+
+                return RedirectToAction("Index", "Home");
+            }
+
+            foreach (var error in result.Errors)
+            { 
+                ModelState.AddModelError("", error.Description);
+            }
+
+            return View(model);
+        }
+        
     }
 }
