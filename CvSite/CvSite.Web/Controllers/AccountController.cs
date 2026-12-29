@@ -56,7 +56,7 @@ namespace CvSite.Web.Controllers
 
             foreach (var error in result.Errors)
             { 
-                ModelState.AddModelError("", error.Description);
+                ModelState.AddModelError(string.Empty, error.Description);
             }
 
             return View(model);
