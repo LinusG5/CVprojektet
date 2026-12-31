@@ -1,0 +1,142 @@
+﻿@model CvSite.Web.Models.ManageCvViewModel
+
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Hantera CV-innehåll</h2>
+        <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-secondary">Tillbaka till mitt CV</a>
+    </div>
+
+
+    <!-- 1. KOMPETENSER -->
+    <div class="card mb-4">
+        <div class="card-header"><strong>Kompetenser</strong></div>
+        <div class="card-body">
+            <!-- Formulär för att lägga till -->
+            <form asp-action="AddCompetence" method="post" class="row g-2 mb-3">
+                <div class="col-auto flex-grow-1">
+                    <input type="text" name="newCompetenceName" class="form-control" placeholder="T.ex. C#, ASP.NET Core, SQL..." required />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-success">Lägg till</button>
+                </div>
+            </form>
+
+
+            <!-- Lista för att ändra eller ta bort -->
+            @foreach (var item in Model.Competences)
+            {
+                <div class="d-flex gap-2 mb-2">
+                    <form asp-action="EditCompetence" method="post" class="d-flex gap-2 flex-grow-1">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="text" name="name" value="@item.Name" class="form-control" required />
+                        <button type="submit" class="btn btn-primary btn-sm">Spara</button>
+                    </form>
+                    <form asp-action="DeleteCompetence" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Ta bort</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+
+
+    <!-- 2. UTBILDNINGAR -->
+    <div class="card mb-4">
+        <div class="card-header"><strong>Utbildningar</strong></div>
+        <div class="card-body">
+            <!-- Formulär för att lägga till -->
+            <form asp-action="AddEducation" method="post" class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <input type="text" name="newProgram" class="form-control" placeholder="Program / Utbildning" required />
+                </div>
+                <div class="col-md-4">
+                    <input type="text" name="newSchool" class="form-control" placeholder="Skola" required />
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="newEduStartYear" class="form-control" placeholder="Startår" required />
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <input type="number" name="newEduEndYear" class="form-control" placeholder="Slutår" />
+                    <button type="submit" class="btn btn-success">Lägg till</button>
+                </div>
+            </form>
+
+
+            <!-- Lista för att ändra eller ta bort -->
+            @foreach (var item in Model.Educations)
+            {
+                <div class="d-flex gap-2 mb-2">
+                    <form asp-action="EditEducation" method="post" class="row g-2 flex-grow-1">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <div class="col-md-4"><input type="text" name="program" value="@item.Program" class="form-control" required /></div>
+                        <div class="col-md-4"><input type="text" name="school" value="@item.School" class="form-control" required /></div>
+                        <div class="col-md-2"><input type="number" name="startYear" value="@item.StartYear" class="form-control" required /></div>
+                        <div class="col-md-2 d-flex gap-1">
+                            <input type="number" name="endYear" value="@item.EndYear" class="form-control" />
+                            <button type="submit" class="btn btn-primary btn-sm">Spara</button>
+                        </div>
+                    </form>
+                    <form asp-action="DeleteEducation" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Ta bort</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+
+
+    <!-- 3. TIDIGARE ERFARENHETER -->
+    <div class="card mb-4">
+        <div class="card-header"><strong>Tidigare erfarenheter</strong></div>
+        <div class="card-body">
+            <!-- Formulär för att lägga till -->
+            <form asp-action="AddExperience" method="post" class="row g-2 mb-3">
+                <div class="col-md-3">
+                    <input type="text" name="newRole" class="form-control" placeholder="Roll / Titel" required />
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="newCompany" class="form-control" placeholder="Företag" required />
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="newDescription" class="form-control" placeholder="Beskrivning (valfri)" />
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="newExpStartDate" class="form-control" required />
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <input type="date" name="newExpEndDate" class="form-control" />
+                    <button type="submit" class="btn btn-success">Lägg till</button>
+                </div>
+            </form>
+
+
+            <!-- Lista för att ändra eller ta bort -->
+            @foreach (var item in Model.Experiences)
+            {
+                <div class="d-flex gap-2 mb-2">
+                    <form asp-action="EditExperience" method="post" class="row g-2 flex-grow-1">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <div class="col-md-3"><input type="text" name="role" value="@item.Role" class="form-control" required /></div>
+                        <div class="col-md-3"><input type="text" name="company" value="@item.Company" class="form-control" required /></div>
+                        <div class="col-md-2"><input type="text" name="description" value="@item.Description" class="form-control" placeholder="Beskrivning" /></div>
+                        <div class="col-md-2"><input type="date" name="startDate" value="@item.StartDate.ToString("yyyy-MM-dd")" class="form-control" required /></div>
+                        <div class="col-md-2 d-flex gap-1">
+                            <input type="date" name="endDate" value="@(item.EndDate?.ToString("yyyy-MM-dd"))" class="form-control" />
+                            <button type="submit" class="btn btn-primary btn-sm">Spara</button>
+                        </div>
+                    </form>
+                    <form asp-action="DeleteExperience" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Ta bort</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
